@@ -112,6 +112,10 @@ int main(int argc, char **argv) {
 #define GREATEST_STDOUT stdout
 #endif
 
+#ifndef GREATEST_STDERR
+#define GREATEST_STDERR stderr
+#endif
+
 /* Remove GREATEST_ prefix from most commonly used symbols? */
 #ifndef GREATEST_USE_ABBREVS
 #define GREATEST_USE_ABBREVS 1
@@ -758,7 +762,7 @@ int greatest_test_pre(const char *name) {                               \
             }                                                           \
         }                                                               \
         if (g->running_test) {                                          \
-            fprintf(stderr, "Error: Test run inside another test.\n");  \
+            GREATEST_FPRINTF(GREATEST_STDERR, "Error: Test run inside another test.\n");  \
             return 0;                                                   \
         }                                                               \
         GREATEST_SET_TIME(g->suite.pre_test);                           \
@@ -1116,7 +1120,7 @@ int greatest_prng_init_second_pass(int id, unsigned long seed) {        \
     p->a = (p->a ? p->a : 4) | 1;            /* multiplied by 4 */      \
     p->c = 2147483647;        /* and so p->c ((2 ** 31) - 1) is */      \
     p->initialized = 1;     /* always relatively prime to p->a. */      \
-    fprintf(stderr, "init_second_pass: a %lu, c %lu, state %lu\n",      \
+    GREATEST_FPRINTF(GREATEST_STDERR, "init_second_pass: a %lu, c %lu, state %lu\n",      \
         p->a, p->c, p->state);                                          \
     return 1;                                                           \
 }                                                                       \
