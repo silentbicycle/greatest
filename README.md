@@ -424,8 +424,8 @@ These command line options are processed by `GREATEST_MAIN_BEGIN();`.
 Rather than producing a command line test runner (which checks the
 command line options, and exits with a pass/fail return code after
 running tests), greatest can be used more like a library. Instead of
-using `GREATEST_MAIN_BEGIN()`, use `GREATEST_INIT()` to (re-)initialize
-greatest, then use either `GREATEST_PRINT_REPORT()` to print the report
+using `GREATEST_MAIN_BEGIN()`, use `greatest_init()` to (re-)initialize
+greatest, then use either `greatest_print_report()` to print the report
 to `GREATEST_STDOUT`, or use `greatest_get_report(&report)` to get the
 pass, fail, skip, and assertion counters.
 

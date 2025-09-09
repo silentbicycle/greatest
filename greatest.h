@@ -69,14 +69,14 @@ GREATEST_MAIN_DEFS();
 
 /* Set up, run suite(s) of tests, report pass/fail/skip stats. */
 int run_tests(void) {
-    GREATEST_INIT();            /* init. greatest internals */
+    greatest_init();            /* init. greatest internals */
     /* List of suites to run (if any). */
     RUN_SUITE(suite);
 
     /* Tests can also be run directly, without using test suites. */
     RUN_TEST(foo_should_foo);
 
-    GREATEST_PRINT_REPORT();          /* display results */
+    greatest_print_report();          /* display results */
     return greatest_all_passed();
 }
 
@@ -314,10 +314,10 @@ int greatest_prng_init_second_pass(int id, unsigned long seed);
 void greatest_prng_step(int id);
 
 /* These are part of the public greatest API. */
-void GREATEST_SET_SETUP_CB(greatest_setup_cb *cb, void *udata);
-void GREATEST_SET_TEARDOWN_CB(greatest_teardown_cb *cb, void *udata);
-void GREATEST_INIT(void);
-void GREATEST_PRINT_REPORT(void);
+void greatest_set_setup_cb(greatest_setup_cb *cb, void *udata);
+void greatest_set_teardown_cb(greatest_teardown_cb *cb, void *udata);
+void greatest_init(void);
+void greatest_print_report(void);
 int greatest_all_passed(void);
 void greatest_set_suite_filter(const char *filter);
 void greatest_set_test_filter(const char *filter);
@@ -1033,12 +1033,12 @@ void greatest_set_test_suffix(const char *suffix) {                     \
     greatest_info.name_suffix = suffix;                                 \
 }                                                                       \
                                                                         \
-void GREATEST_SET_SETUP_CB(greatest_setup_cb *cb, void *udata) {        \
+void greatest_set_setup_cb(greatest_setup_cb *cb, void *udata) {        \
     greatest_info.setup = cb;                                           \
     greatest_info.setup_udata = udata;                                  \
 }                                                                       \
                                                                         \
-void GREATEST_SET_TEARDOWN_CB(greatest_teardown_cb *cb, void *udata) {  \
+void greatest_set_teardown_cb(greatest_teardown_cb *cb, void *udata) {  \
     greatest_info.teardown = cb;                                        \
     greatest_info.teardown_udata = udata;                               \
 }                                                                       \
@@ -1138,7 +1138,7 @@ void greatest_prng_step(int id) {                                       \
     } while (p->state >= p->count_ceil);                                \
 }                                                                       \
                                                                         \
-void GREATEST_INIT(void) {                                              \
+void greatest_init(void) {                                              \
     /* Suppress unused function warning if features aren't used */      \
     (void)greatest_run_suite;                                           \
     (void)greatest_parse_options;                                       \
@@ -1154,7 +1154,7 @@ void GREATEST_INIT(void) {                                              \
                                                                         \
 /* Report passes, failures, skipped tests, the number of                \
  * assertions, and the overall run time. */                             \
-void GREATEST_PRINT_REPORT(void) {                                      \
+void greatest_print_report(void) {                                      \
     if (!GREATEST_LIST_ONLY()) {                                        \
         update_counts_and_reset_suite();                                \
         GREATEST_SET_TIME(greatest_info.end);                           \
@@ -1183,14 +1183,14 @@ greatest_run_info greatest_info
 /* Handle command-line arguments, etc. */
 #define GREATEST_MAIN_BEGIN()                                           \
     do {                                                                \
-        GREATEST_INIT();                                                \
+        greatest_init();                                                \
         greatest_parse_options(argc, argv);                             \
     } while (0)
 
 /* Report results, exit with exit status based on results. */
 #define GREATEST_MAIN_END()                                             \
     do {                                                                \
-        GREATEST_PRINT_REPORT();                                        \
+        greatest_print_report();                                        \
         return (greatest_all_passed() ? EXIT_SUCCESS : EXIT_FAILURE);   \
     } while (0)
 
@@ -1240,8 +1240,8 @@ greatest_run_info greatest_info
 #define PASSm          GREATEST_PASSm
 #define FAILm          GREATEST_FAILm
 #define SKIPm          GREATEST_SKIPm
-#define SET_SETUP      GREATEST_SET_SETUP_CB
-#define SET_TEARDOWN   GREATEST_SET_TEARDOWN_CB
+#define SET_SETUP      greatest_set_setup_cb
+#define SET_TEARDOWN   greatest_set_teardown_cb
 #define CHECK_CALL     GREATEST_CHECK_CALL
 #define SHUFFLE_TESTS  GREATEST_SHUFFLE_TESTS
 #define SHUFFLE_SUITES GREATEST_SHUFFLE_SUITES

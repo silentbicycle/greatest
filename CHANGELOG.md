@@ -327,7 +327,7 @@ suite anyway.
 
 Added `greatest_get_report()`, to populate a struct with the pass, fail,
 skip, and assertion counts, for cases where getting the counts directly
-is preferable to printing them with `GREATEST_PRINT_REPORT()` or
+is preferable to printing them with `greatest_print_report()` or
 `GREATEST_MAIN_END()` (i.e., without a CLI test runner).
 
 Added `greatest_set_test_filter(substring)` and
@@ -430,7 +430,7 @@ failing functions rather than returning. This is optional, and can be
 compiled out by `#define`-ing `GREATEST_USE_LONGJMP` to 0.
 
 Restructured API so a CLI test runner is no longer necessary.
-`GREATEST_INIT()` and `GREATEST_PRINT_REPORT()` can be called directly.
+`greatest_init()` and `greatest_print_report()` can be called directly.
     
 
 ### Other Improvements
@@ -529,7 +529,7 @@ Added `GREATEST_RUN_TESTp` for parametric testing in C99.
 Added `GREATEST_IS_VERBOSE()`, to check whether the verbose (`-v`) flag
 was set.
 
-Added `GREATEST_SET_TEARDOWN_CB()`, for setting a teardown callback.
+Added `greatest_set_teardown_cb()`, for setting a teardown callback.
 
 Added custom message forms of PASS, FAIL, SKIP, e.g. `PASSm()`.
 
