@@ -17,13 +17,13 @@ int main(int argc, char **argv) {
     (void)argv;
     
     /* Initialize greatest, but don't build the CLI test runner code. */
-    GREATEST_INIT();
+    greatest_init();
 
     RUN_TEST(standalone_pass);
 
     /* Print report, but do not exit. */
     printf("\nStandard report, as printed by greatest:\n");
-    GREATEST_PRINT_REPORT();
+    greatest_print_report();
     
     greatest_get_report(&report);
 
