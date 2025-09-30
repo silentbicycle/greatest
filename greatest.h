@@ -360,6 +360,9 @@ void greatest_set_test_suffix(const char *suffix);
  * The arguments are not included, to allow parametric testing. */
 #define GREATEST_TEST static enum greatest_test_res
 
+/* Declare a test function, provided by another compilation unit. */
+#define GREATEST_TEST_EXTERN enum greatest_test_res
+
 /* PASS/FAIL/SKIP result from a test. Used internally. */
 typedef enum greatest_test_res {
     GREATEST_TEST_RES_PASS = 0,
@@ -1198,6 +1201,7 @@ greatest_run_info greatest_info
  * most commonly used symbols. */
 #if GREATEST_USE_ABBREVS
 #define TEST           GREATEST_TEST
+#define TEST_EXTERN    GREATEST_TEST_EXTERN
 #define SUITE          GREATEST_SUITE
 #define SUITE_EXTERN   GREATEST_SUITE_EXTERN
 #define RUN_TEST       GREATEST_RUN_TEST
