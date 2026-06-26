@@ -571,8 +571,8 @@ typedef enum greatest_test_res {
 #define GREATEST_ASSERT_MEM_EQm(MSG, EXP, GOT, SIZE)                    \
     do {                                                                \
         greatest_memory_cmp_env env;                                    \
-        env.exp = (const unsigned char *)EXP;                           \
-        env.got = (const unsigned char *)GOT;                           \
+        env.exp = (const unsigned char *)(EXP);                         \
+        env.got = (const unsigned char *)(GOT);                         \
         env.size = SIZE;                                                \
         GREATEST_ASSERT_EQUAL_Tm(MSG, env.exp, env.got,                 \
             &greatest_type_info_memory, &env);                          \
